@@ -4,79 +4,64 @@
 [[https://github.com/conao3/docker-nkf][https://raw.githubusercontent.com/conao3/files/master/blob/headers/png/docker-nkf.png]]
 [[https://github.com/conao3/docker-nkf/blob/master/LICENSE][https://img.shields.io/github/license/conao3/docker-nkf.svg?style=flat-square]]
 [[https://github.com/conao3/docker-nkf/releases][https://img.shields.io/github/tag/conao3/docker-nkf.svg?style=flat-square]]
-[[https://travis-ci.org/conao3/docker-nkf][https://img.shields.io/travis/conao3/docker-nkf/master.svg?style=flat-square]]
-[[https://app.codacy.com/project/conao3/docker-nkf/dashboard][https://img.shields.io/codacy/grade/c7b73ea153c246619a783ffa34784bac.svg?logo=codacy&style=flat-square]]
-[[https://www.patreon.com/conao3][https://img.shields.io/badge/patreon-become%20a%20patron-orange.svg?logo=patreon&style=flat-square]]
+[[https://github.com/conao3/docker-nkf/actions][https://img.shields.io/github/actions/workflow/status/conao3/docker-nkf/test.yml?branch=master&style=flat-square]]
 [[https://twitter.com/conao_3][https://img.shields.io/badge/twitter-@conao__3-blue.svg?logo=twitter&style=flat-square]]
 [[https://join.slack.com/t/conao3-support/shared_invite/enQtNjUzMDMxODcyMjE1LTA4ZGRmOWYwZWE3NmE5NTkyZjk3M2JhYzU2ZmRkMzdiMDdlYTQ0ODMyM2ExOGY0OTkzMzZiMTNmZjJjY2I5NTM][https://img.shields.io/badge/chat-on_slack-blue.svg?logo=slack&style=flat-square]]
 
-* Table of Contents
-- [[#description][Description]]
-- [[#install][Install]]
-- [[#usage][Usage]]
-- [[#information][Information]]
-  - [[#donation][Donation]]
-  - [[#community][Community]]
-  - [[#contribution][Contribution]]
-  - [[#license][License]]
-  - [[#author][Author]]
-  - [[#contributors][Contributors]]
+* Overview
 
-* Description
-~docker-nkf~ is standalone [[https://github.com/nurse/nkf][nkf]].
+docker-nkf provides [[https://github.com/nurse/nkf][nkf]] (Network Kanji Filter) as a lightweight Docker container. nkf is a utility for converting Japanese text between various character encodings such as UTF-8, Shift_JIS, EUC-JP, and ISO-2022-JP.
 
-* Install
-Depend Docker.
+* Requirements
+
+Docker must be installed on your system.
 
 #+begin_src bash
-  brew install docker
-  brew cask install docker
+# macOS
+brew install docker
+brew install --cask docker
 
-  # docker start-up test
-  docker version
+# Verify installation
+docker version
 #+end_src
 
 * Usage
-Run ~docker-nkf~ like as below.
 
-# #+begin_src bash
-#   $ echo '{"version":100}' | docker container run -i --rm conao3/jq:1.6 '.version'
-#   100
-# #+end_src
+Run nkf directly through Docker:
 
-Or, alias it.
-# #+begin_src bash
-#   $ alias jq1.6='docker container run -i --rm conao3/jq:1.6'
-#   $ echo '{"version":100}' | jq1.6 '.version'
-#   100
-# #+end_src
+#+begin_src bash
+# Show version
+docker run --rm conao3/nkf
 
-* Information
-** Donation
-I love OSS and I am dreaming of working on it as *full-time* job.
+# Convert file encoding to UTF-8
+docker run --rm -i conao3/nkf -w < input.txt > output.txt
 
-*With your support*, I will be able to spend more time at OSS!
+# Convert Shift_JIS to UTF-8
+cat shift_jis_file.txt | docker run --rm -i conao3/nkf -Sw
 
-[[https://www.patreon.com/conao3][https://c5.patreon.com/external/logo/become_a_patron_button.png]]
+# Show help
+docker run --rm conao3/nkf --help
+#+end_src
 
-** Community
-All feedback and suggestions are welcome!
+For convenience, you can create an alias:
 
-You can use github issues, but you can also use [[https://join.slack.com/t/conao3-support/shared_invite/enQtNjUzMDMxODcyMjE1LTA4ZGRmOWYwZWE3NmE5NTkyZjk3M2JhYzU2ZmRkMzdiMDdlYTQ0ODMyM2ExOGY0OTkzMzZiMTNmZjJjY2I5NTM][Slack]]
-if you want a more casual conversation.
+#+begin_src bash
+alias nkf='docker run --rm -i conao3/nkf'
 
-** Contribution
-Feel free to send PR!
+# Then use it like the native command
+nkf -w < input.txt
+#+end_src
 
-** License
-#+begin_example
-  Affero General Public License Version 3 (AGPLv3)
-  Copyright (c) Naoya Yamashita - https://conao3.com
-  https://github.com/conao3/docker-nkf/blob/master/LICENSE
-#+end_example
+* Community
 
-** Author
-- Naoya Yamashita ([[https://github.com/conao3][conao3]])
+Feedback and questions are welcome through [[https://github.com/conao3/docker-nkf/issues][GitHub Issues]] or the [[https://join.slack.com/t/conao3-support/shared_invite/enQtNjUzMDMxODcyMjE1LTA4ZGRmOWYwZWE3NmE5NTkyZjk3M2JhYzU2ZmRkMzdiMDdlYTQ0ODMyM2ExOGY0OTkzMzZiMTNmZjJjY2I5NTM][Slack community]].
 
-** Contributors
-- Not yet... Now send PR and add your name!!
+* Contributing
+
+Pull requests are welcome. Feel free to open an issue first if you want to discuss your ideas.
+
+* License
+
+AGPLv3. See [[https://github.com/conao3/docker-nkf/blob/master/LICENSE][LICENSE]] for details.
+
+Copyright (c) Naoya Yamashita ([[https://github.com/conao3][conao3]])
