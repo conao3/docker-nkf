@@ -1,12 +1,11 @@
 #+author: conao
 #+date: <2019-01-31 Thu>
 
-[[https://github.com/conao3/docker-nkf][https://raw.githubusercontent.com/conao3/files/master/blob/headers/png/docker-nkf.png]]
-[[https://github.com/conao3/docker-nkf/blob/master/LICENSE][https://img.shields.io/github/license/conao3/docker-nkf.svg?style=flat-square]]
-[[https://github.com/conao3/docker-nkf/releases][https://img.shields.io/github/tag/conao3/docker-nkf.svg?style=flat-square]]
-[[https://github.com/conao3/docker-nkf/actions][https://img.shields.io/github/actions/workflow/status/conao3/docker-nkf/test.yml?branch=master&style=flat-square]]
-[[https://twitter.com/conao_3][https://img.shields.io/badge/twitter-@conao__3-blue.svg?logo=twitter&style=flat-square]]
-[[https://join.slack.com/t/conao3-support/shared_invite/enQtNjUzMDMxODcyMjE1LTA4ZGRmOWYwZWE3NmE5NTkyZjk3M2JhYzU2ZmRkMzdiMDdlYTQ0ODMyM2ExOGY0OTkzMzZiMTNmZjJjY2I5NTM][https://img.shields.io/badge/chat-on_slack-blue.svg?logo=slack&style=flat-square]]
+#+html: <p align="center"><img src="docs/assets/banner.png" alt="docker-nkf: nkf meets docker as a standalone CLI tool" width="880"></p>
+#+html: <p align="center"><strong>nkf meets docker as a standalone CLI tool</strong></p>
+#+html: <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/docker-nkf" alt="License"></a> <a href="https://github.com/conao3/docker-nkf/stargazers"><img src="https://img.shields.io/github/stars/conao3/docker-nkf?style=flat" alt="GitHub stars"></a></p>
+#+html: <p align="center"><a href="#overview">Overview</a> | <a href="#usage">Usage</a> | <a href="#community">Community</a> | <a href="#license">License</a></p>
+#+html: <h1>docker-nkf</h1>
 
 * Overview
 
