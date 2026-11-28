@@ -1,8 +1,8 @@
 #+author: conao
 #+date: <2019-01-31 Thu>
 
-#+html: <p align="center"><img src="docs/assets/banner.png" alt="docker-nkf: nkf meets docker as a standalone CLI tool" width="880"></p>
-#+html: <p align="center"><strong>nkf meets docker as a standalone CLI tool</strong></p>
+#+html: <p align="center"><img src="docs/assets/banner.png" alt="docker-nkf: Convert Japanese text encodings with nkf from a Docker container" width="880"></p>
+#+html: <p align="center"><strong>Convert Japanese text encodings with nkf from a Docker container</strong></p>
 #+html: <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/docker-nkf" alt="License"></a> <a href="https://github.com/conao3/docker-nkf/stargazers"><img src="https://img.shields.io/github/stars/conao3/docker-nkf?style=flat" alt="GitHub stars"></a></p>
 #+html: <p align="center"><a href="#overview">Overview</a> | <a href="#usage">Usage</a> | <a href="#community">Community</a> | <a href="#license">License</a></p>
 #+html: <h1>docker-nkf</h1>
