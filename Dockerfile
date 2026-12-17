@@ -13,26 +13,13 @@
 # You should have received a copy of the Affero GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-FROM alpine:3.9 AS build
+FROM debian:trixie-slim
 
-MAINTAINER Naoya Yamashita (@conao3)
+LABEL org.opencontainers.image.source="https://github.com/conao3/docker-nkf"
 
-RUN apk update && apk upgrade
-RUN apk add alpine-sdk
-
-WORKDIR /opt
-RUN git clone https://github.com/nurse/nkf.git
-
-WORKDIR nkf
-RUN make
-RUN make install
-
-##############################
-FROM alpine:3.9
-
-RUN apk update && apk upgrade
-
-COPY --from=0 /usr/local /usr/local
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends nkf \
+    && rm -rf /var/lib/apt/lists/*
 
 ENTRYPOINT ["nkf"]
 CMD ["-v"]

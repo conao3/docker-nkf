@@ -51,6 +51,17 @@ alias nkf='docker run --rm -i conao3/nkf'
 nkf -w < input.txt
 #+end_src
 
+* Build and test
+
+The Dockerfile uses the Debian stable slim image and installs the distribution's =nkf= package without recommended extras. The entrypoint remains =nkf=, with =-v= as the default.
+
+#+begin_src sh
+make build                          # conao3/nkf:latest
+make test IMAGE=docker-nkf-ci TAG=test
+#+end_src
+
+The smoke test checks the default command and =--version=, then pipes a Shift_JIS fixture to the image and compares the UTF-8 output. It runs the container without network access.
+
 * Community
 
 Feedback and questions are welcome through [[https://github.com/conao3/docker-nkf/issues][GitHub Issues]] or the [[https://join.slack.com/t/conao3-support/shared_invite/enQtNjUzMDMxODcyMjE1LTA4ZGRmOWYwZWE3NmE5NTkyZjk3M2JhYzU2ZmRkMzdiMDdlYTQ0ODMyM2ExOGY0OTkzMzZiMTNmZjJjY2I5NTM][Slack community]].

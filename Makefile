@@ -1,7 +1,14 @@
+DOCKER ?= docker
+IMAGE ?= conao3/nkf
 TAG ?= latest
 
+.PHONY: build test push
+
 build: Dockerfile
-	docker image build -t conao3/nkf:$(TAG) .
+	"$(DOCKER)" build -t "$(IMAGE):$(TAG)" .
+
+test: build
+	DOCKER="$(DOCKER)" sh tests/smoke.sh "$(IMAGE):$(TAG)"
 
 push: build
-	docker push conao3/nkf:$(TAG)
+	"$(DOCKER)" push "$(IMAGE):$(TAG)"

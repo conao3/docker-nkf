@@ -1,0 +1,26 @@
+name: CI
+
+'on':
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check smoke script syntax
+        run: sh -n tests/smoke.sh
+      - name: Build and smoke-test the image
+        run: make test IMAGE=docker-nkf-ci TAG=test
